@@ -5,6 +5,7 @@ const cors = require("cors");
 const connectDB = require("./config/db.js");
 const cookieParser = require("cookie-parser");
 const authRoutes = require("./routes/authRoutes"); // 👈 Auth Routes imported here
+const cartRoutes = require("./routes/cartRoutes");
 
 dotenv.config();
 connectDB();
@@ -24,6 +25,7 @@ app.use(cookieParser());
 // Routes
 app.use("/api/pizzas", require("./routes/pizzaRoutes"));
 app.use("/api/auth", authRoutes);
+app.use("/api/cart", cartRoutes);
 
 app.get("/", (req, res) => {
   res.send("Sauce & Toss API is Running...");
