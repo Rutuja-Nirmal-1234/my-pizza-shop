@@ -22,7 +22,7 @@ export const Menu = () => {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-between">
       {/* 1. Top Navigation */}
-      <Navbar />
+      
 
       {/* 2. Menu Hero Banner Section */}
       {/* <MenuHero /> */}

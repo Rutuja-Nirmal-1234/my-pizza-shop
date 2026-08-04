@@ -1,9 +1,22 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { logout } from "../../redux/slices/authSlice";
 import newlogo from "../../assets/images/newlogo.avif";
+import { LogOut, User } from "lucide-react";
 
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  
+  // Get user info from Redux store
+  const { userInfo } = useSelector((state) => state.auth);
+
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate("/login");
+  };
 
   // Active Link Styling Function
   const activeClass = ({ isActive }) =>
@@ -51,15 +64,40 @@ export const Navbar = () => {
           </NavLink>
         </div>
 
-        {/* Desktop Buttons */}
+        {/* Desktop Auth Section */}
         <div className="hidden md:flex items-center gap-4">
-          <button className="text-[#E53935] border border-[#E53935] px-5 py-2 rounded-full font-semibold hover:bg-[#E53935] hover:text-white transition">
-            Login
-          </button>
-
-          <button className="bg-[#E53935] text-white px-6 py-2 rounded-full font-semibold hover:bg-[#c62828] transition">
-            Signup
-          </button>
+          {userInfo ? (
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-full">
+                <User size={16} className="text-[#E53935]" />
+                <span className="text-xs font-bold text-slate-800">
+                  Hi, {userInfo.name?.split(" ")[0]}
+                </span>
+              </div>
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-1.5 text-xs font-bold text-red-600 border border-red-200 bg-red-50 hover:bg-red-100 px-4 py-2 rounded-full transition"
+              >
+                <LogOut size={14} />
+                Logout
+              </button>
+            </div>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="text-[#E53935] border border-[#E53935] px-5 py-2 rounded-full font-semibold hover:bg-[#E53935] hover:text-white transition text-sm"
+              >
+                Login
+              </Link>
+              <Link
+                to="/signup"
+                className="bg-[#E53935] text-white px-6 py-2 rounded-full font-semibold hover:bg-[#c62828] transition text-sm shadow-md shadow-red-100"
+              >
+                Signup
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Mobile Hamburger Button */}
@@ -73,7 +111,7 @@ export const Navbar = () => {
 
       {/* Mobile Nav Links */}
       {open && (
-        <div className="md:hidden bg-white border-t px-6 py-5">
+        <div className="md:hidden bg-white border-t px-6 py-5 shadow-lg">
           <div className="flex flex-col gap-5">
             <NavLink
               to="/"
@@ -107,13 +145,45 @@ export const Navbar = () => {
               🛒 Cart
             </NavLink>
 
-            <button className="text-[#E53935] border border-[#E53935] py-2 rounded-full font-semibold">
-              Login
-            </button>
+            <hr className="border-slate-100 my-1" />
 
-            <button className="bg-[#E53935] text-white py-2 rounded-full font-semibold">
-              Signup
-            </button>
+            {userInfo ? (
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl">
+                  <User size={16} className="text-[#E53935]" />
+                  <span className="text-xs font-bold text-slate-800">
+                    Logged in as {userInfo.name}
+                  </span>
+                </div>
+                <button
+                  onClick={() => {
+                    handleLogout();
+                    setOpen(false);
+                  }}
+                  className="flex items-center justify-center gap-2 text-xs font-bold text-red-600 border border-red-200 bg-red-50 py-2.5 rounded-xl"
+                >
+                  <LogOut size={14} />
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3">
+                <Link
+                  to="/login"
+                  onClick={() => setOpen(false)}
+                  className="text-center text-[#E53935] border border-[#E53935] py-2.5 rounded-xl font-semibold text-sm"
+                >
+                  Login
+                </Link>
+                <Link
+                  to="/signup"
+                  onClick={() => setOpen(false)}
+                  className="text-center bg-[#E53935] text-white py-2.5 rounded-xl font-semibold text-sm shadow-md"
+                >
+                  Signup
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       )}

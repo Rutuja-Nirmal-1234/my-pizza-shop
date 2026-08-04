@@ -36,8 +36,8 @@ export const Home = () => {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="min-h-screen bg-white"
           >
-            {/* 1. Top Navigation */}
-            <Navbar />
+           
+            
 
             {/* 2. Hero Banner */}
             <HeroSection />
